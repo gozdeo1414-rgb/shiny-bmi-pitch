@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reproducible Pitch: BMI & Daily Calorie Estimator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #1e272e; color: #2f3640; }
+    input[type="radio"] { display: none; }
+    .presentation { width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+    .slide { display: none; width: 100%; max-width: 920px; min-height: 500px; background: #fff; border-radius: 12px; box-shadow: 0 12px 35px rgba(0,0,0,0.45); padding: 36px 44px; flex-direction: column; justify-content: space-between; }
+    #s1:checked ~ .presentation .slide-1,
+    #s2:checked ~ .presentation .slide-2,
+    #s3:checked ~ .presentation .slide-3,
+    #s4:checked ~ .presentation .slide-4,
+    #s5:checked ~ .presentation .slide-5 { display: flex; }
+    .title-slide { background: linear-gradient(135deg, #1a5276, #2980b9); color: #fff; justify-content: center; }
+    .title-slide h1 { font-size: 34px; margin: 0 0 14px 0; }
+    .date-badge { display: inline-block; background: #27ae60; color: #fff; padding: 8px 16px; border-radius: 6px; font-weight: bold; margin-top: 20px; width: fit-content; }
+    h2 { color: #1a5276; border-bottom: 2px solid #2980b9; padding-bottom: 8px; margin-top: 0; font-size: 23px; }
+    .slide-footer { display: flex; justify-content: space-between; font-size: 13px; color: #7f8fa6; border-top: 1px solid #ecf0f1; padding-top: 10px; margin-top: 16px; }
+    .nav-bar { width: 100%; max-width: 920px; display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 14px; }
+    .nav-btn { background: #2980b9; color: #fff; padding: 10px 22px; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; display: inline-block; }
+    .nav-btn:hover { background: #1f618d; }
+    .nav-btn.disabled { background: #57606f; cursor: default; pointer-events: none; }
+    pre { background: #f4f6f9; padding: 12px 14px; border-radius: 6px; border-left: 4px solid #2980b9; font-size: 12.5px; overflow-x: auto; margin: 8px 0; }
+    .r-out { background: #eefaf1; border-left: 4px solid #27ae60; padding: 10px 14px; font-family: monospace; font-size: 13px; color: #1e8449; border-radius: 6px; }
+  </style>
+</head>
+<body>
+
+<input type="radio" name="slides" id="s1" checked />
+<input type="radio" name="slides" id="s2" />
+<input type="radio" name="slides" id="s3" />
+<input type="radio" name="slides" id="s4" />
+<input type="radio" name="slides" id="s5" />
+
+<div class="presentation">
+  <!-- SLIDE 1: Title Slide -->
+  <div class="slide title-slide slide-1">
+    <div>
+      <h1>BMI &amp; Daily Calorie Estimator</h1>
+      <p style="font-size:19px;">Reproducible Pitch Presentation &bull; Developing Data Products</p>
+      <p style="font-size:15px; opacity:0.9;">Author: Coursera Student &bull; Built with R Presenter / Slidify</p>
+      <div class="date-badge">Date: December 6, 2026</div>
+    </div>
+    <div style="margin-top:30px;">
+      <div class="nav-bar">
+        <span class="nav-btn disabled">&larr; Previous</span>
+        <span style="color:#ecf0f1;">Slide 1 of 5</span>
+        <label for="s2" class="nav-btn">Next &rarr;</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Problem & Motivation -->
+  <div class="slide slide-2">
+    <div>
+      <h2>1. Motivation &amp; Application Purpose</h2>
+      <ul style="font-size:16px; line-height:1.85;">
+        <li><strong>Everyday Health Need:</strong> Many individuals struggle to estimate their daily caloric needs and healthy weight range without complex nutrition tools.</li>
+        <li><strong>Interactive Solution:</strong> Our Shiny web application provides instant, real-time feedback on <strong>Body Mass Index (BMI)</strong> and <strong>Total Daily Energy Expenditure (TDEE)</strong>.</li>
+        <li><strong>Beginner-Friendly Design:</strong> Built-in documentation allows any first-time user to adjust sliders and radio buttons effortlessly.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="slide-footer"><span>BMI &amp; Calorie Estimator Pitch</span><span>Slide 2 / 5</span></div>
+      <div class="nav-bar">
+        <label for="s1" class="nav-btn">&larr; Previous</label>
+        <span>Slide 2 of 5</span>
+        <label for="s3" class="nav-btn">Next &rarr;</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Embedded R Code & Calculation -->
+  <div class="slide slide-3">
+    <div>
+      <h2>2. Embedded R Calculation Logic</h2>
+      <p style="margin:0 0 6px 0; font-size:14px;">Example R code executed for a 30-year-old male (175 cm, 70 kg, Lightly Active):</p>
+      <pre><code>weight &lt;- 70; height &lt;- 175; age &lt;- 30; activity &lt;- 1.375
+bmi &lt;- weight / ((height / 100)^2)
+bmr &lt;- 10 * weight + 6.25 * height - 5 * age + 5
+tdee &lt;- bmr * activity
+c(BMI = round(bmi, 1), BMR = round(bmr), Daily_Calories = round(tdee))</code></pre>
+      <div class="r-out">
+        ##            BMI            BMR Daily_Calories<br/>
+        ##           22.9         1649.0         2267.0
+      </div>
+    </div>
+    <div>
+      <div class="slide-footer"><span>Reproducible R Expression Output</span><span>Slide 3 / 5</span></div>
+      <div class="nav-bar">
+        <label for="s2" class="nav-btn">&larr; Previous</label>
+        <span>Slide 3 of 5</span>
+        <label for="s4" class="nav-btn">Next &rarr;</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Shiny Architecture -->
+  <div class="slide slide-4">
+    <div>
+      <h2>3. Shiny Architecture (ui.R &amp; server.R)</h2>
+      <ul style="font-size:15.5px; line-height:1.8;">
+        <li><strong>Interactive Widgets (<code>ui.R</code>):</strong> Radio buttons for biological sex and weekly activity level, plus numeric sliders for age, height, and weight.</li>
+        <li><strong>Reactive Server Engine (<code>server.R</code>):</strong> Dynamically recalculates BMI classification, healthy weight bounds, and daily calorie targets on every widget change.</li>
+        <li><strong>Integrated Help Tab:</strong> Includes complete step-by-step instructions directly inside the Shiny interface.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="slide-footer"><span>ui.R &amp; server.R Overview</span><span>Slide 4 / 5</span></div>
+      <div class="nav-bar">
+        <label for="s3" class="nav-btn">&larr; Previous</label>
+        <span>Slide 4 of 5</span>
+        <label for="s5" class="nav-btn">Next &rarr;</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Live Links & Conclusion -->
+  <div class="slide slide-5">
+    <div>
+      <h2>4. Live Application &amp; Summary</h2>
+      <p style="font-size:16px; line-height:1.7;">Explore the live interactive Shiny application and full source code via the links below:</p>
+      <pre><code>Live Shiny App: https://github.io
+GitHub Source : https://github.com</code></pre>
+      <p style="font-size:15px; color:#27ae60; font-weight:bold; margin-top:14px;">Thank you for reviewing this Developing Data Products course project!</p>
+    </div>
+    <div>
+      <div class="slide-footer"><span>Created December 6, 2026</span><span>Slide 5 / 5</span></div>
+      <div class="nav-bar">
+        <label for="s4" class="nav-btn">&larr; Previous</label>
+        <span>Slide 5 of 5</span>
+        <span class="nav-btn disabled">Next &rarr;</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
